@@ -40,7 +40,7 @@ lvgl_app_v9-build:
 	@echo "Creating output directory..."
 	@mkdir -p output
 	@cd output && cmake -DCMAKE_TOOLCHAIN_FILE=$(TOOLCHAIN_FILE) -DCMAKE_INSTALL_PREFIX="$(CURRENT_DIR)/$(PKG_BIN)" -S $(SOURCE_DIR)
-	@make -C output -j $(nproc)
+	@make -C output -j 1
 	@mkdir -p $(CURRENT_DIR)/$(PKG_BIN)/usr/bin
 	@mv output/lvgl_app_v9 $(CURRENT_DIR)/$(PKG_BIN)/usr/bin
 	@cp -vf $(CURRENT_DIR)/RkLunch.sh $(PKG_BIN)/usr/bin

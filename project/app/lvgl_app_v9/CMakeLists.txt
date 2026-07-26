@@ -37,7 +37,6 @@ add_executable(${PROJECT_NAME} main.c mouse_cursor_icon.c ${GUI_GUIDER_SRC})
 
 target_link_libraries(${PROJECT_NAME} 
             lvgl 
-            lvgl::examples 
             lvgl::demos 
             lvgl::thorvg 
             m 
