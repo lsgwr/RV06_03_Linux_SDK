@@ -3,6 +3,7 @@ set -eE
 
 export LC_ALL=C
 export LD_LIBRARY_PATH=
+export FORCE_UNSAFE_CONFIGURE=1
 RECORD_IFS="$IFS"
 
 function unset_env_config_rk()
