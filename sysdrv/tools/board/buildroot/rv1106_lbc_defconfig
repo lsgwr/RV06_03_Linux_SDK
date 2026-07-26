@@ -12,6 +12,7 @@ BR2_TOOLCHAIN_EXTERNAL_CXX=y
 BR2_PRIMARY_SITE="https://mirror.lzu.edu.cn/buildroot"
 BR2_GNU_MIRROR="https://mirrors.ustc.edu.cn/gnu"
 BR2_OPTIMIZE_3=y
+BR2_JLEVEL=1
 BR2_PER_PACKAGE_DIRECTORIES=y
 BR2_TARGET_GENERIC_HOSTNAME="lubancat"
 BR2_TARGET_GENERIC_ISSUE="Welcome to LubanCat"
