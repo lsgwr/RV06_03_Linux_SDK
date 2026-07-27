@@ -40,7 +40,14 @@ static void lv_linux_disp_init(void)
 
     lv_linux_fbdev_set_file(disp, device);
 
-    lv_indev_t * indev = lv_evdev_create(LV_INDEV_TYPE_POINTER, "/dev/input/by-path/platform-ff470000.i2c-event");
+    const char *evdev = getenv_default("LV_LINUX_EVDEV_DEVICE", "/dev/input/event0");
+    const char *calib = getenv("LV_LINUX_EVDEV_CALIBRATION");
+    lv_indev_t * indev = lv_evdev_create(LV_INDEV_TYPE_POINTER, evdev);
+    if (calib) {
+        int min_x, min_y, max_x, max_y;
+        if (sscanf(calib, "%d,%d,%d,%d", &min_x, &min_y, &max_x, &max_y) == 4)
+            lv_evdev_set_calibration(indev, min_x, min_y, max_x, max_y);
+    }
     lv_indev_set_display(indev, disp);
 }
 
