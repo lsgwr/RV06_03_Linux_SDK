@@ -1301,6 +1301,10 @@ function __PACKAGE_ROOTFS()
 	local rootfs_tarball _target_dir _install_dir
 	rootfs_tarball="$RK_PROJECT_PATH_SYSDRV/rootfs_${RK_LIBC_TPYE}_${RK_CHIP}.tar"
 	if [ -f $rootfs_tarball ]; then
+		# Clean stale extraction dir: the tarball contains absolute symlinks
+		# (e.g. usr/bin/iptables-xml -> /usr/sbin/...), which make tar fail
+		# on re-extraction over an existing tree.
+		rm -rf $RK_PROJECT_PACKAGE_ROOTFS_DIR
 		tar xf $rootfs_tarball -C $RK_PROJECT_OUTPUT
 	else
 		msg_error "Not found rootfs tarball: $rootfs_tarball"

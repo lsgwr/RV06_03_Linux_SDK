@@ -18,36 +18,21 @@
 		display-timings {
 			native-mode = <&timing0>;
 
+			/* Innolux AT043TN24 V.1: 4.3", 480x272, DCLK 9MHz, 59.94Hz */
 			timing0: timing0 {
-				clock-frequency = <33708000>;
-				hactive = <800>;
-				vactive = <480>;
-				hback-porch = <46>;
-				hfront-porch = <210>;
-				vback-porch = <23>;
-				vfront-porch = <22>;
-				hsync-len = <4>;
-				vsync-len = <5>; //value range <2~22>
+				clock-frequency = <9000000>;
+				hactive = <480>;
+				vactive = <272>;
+				hback-porch = <2>;
+				hfront-porch = <2>;
+				vback-porch = <2>;
+				vfront-porch = <2>;
+				hsync-len = <41>;
+				vsync-len = <10>; //value range <2~22>
 				hsync-active = <0>;
 				vsync-active = <0>;
-				de-active = <0>;
+				de-active = <1>;
 				pixelclk-active = <1>;
-			};
-
-			timing1: timing1 {
-				clock-frequency = <5670000>;
-				hactive = <800>;
-				vactive = <480>;
-				hback-porch = <46>;
-				hfront-porch = <200>;
-				vback-porch = <23>;
-				vfront-porch = <32>;
-				hsync-len = <4>;
-				vsync-len = <5>; //value range <2~22>
-				hsync-active = <0>;
-				vsync-active = <0>;
-				de-active = <0>;
-				pixelclk-active = <0>;
 			};
 		};
 
@@ -65,25 +50,9 @@
     pinctrl-names = "default";
     pinctrl-0 = <&i2c2m0_xfer>;
 
-		touchscreen5@14 {
-		compatible = "goodix,gt1151";
-		reg = <0x14>;
-		interrupt-parent = <&gpio1>;
-		interrupts = <RK_PA3 IRQ_TYPE_EDGE_FALLING>;
-		irq-gpios = <&gpio1 RK_PA3 GPIO_ACTIVE_HIGH>;
-		reset-gpios = <&gpio1 RK_PA4 GPIO_ACTIVE_HIGH>;
-		pinctrl-names = "default";
-		pinctrl-0 = <&touchscreen_pins>;
-	};
-};
-
-&pinctrl {
-	touchscreen {
-		touchscreen_pins: touchscreen-pins {
-			rockchip,pins =
-				<1 RK_PA3 RK_FUNC_GPIO &pcfg_pull_up>,
-				<1 RK_PA4 RK_FUNC_GPIO &pcfg_pull_up>;
-		};
+	touchscreen@48 {
+		compatible = "novatek,ns2009";
+		reg = <0x48>;
 	};
 };
 

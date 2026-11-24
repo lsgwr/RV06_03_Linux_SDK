@@ -20,7 +20,7 @@ void setup_scr_screen(lv_ui *ui)
 {
     //Write codes screen
     ui->screen = lv_obj_create(NULL);
-    lv_obj_set_size(ui->screen, 800, 480);
+    lv_obj_set_size(ui->screen, 480, 272);
     lv_obj_set_scrollbar_mode(ui->screen, LV_SCROLLBAR_MODE_OFF);
 
     //Write style for screen, Part: LV_PART_MAIN, State: LV_STATE_DEFAULT.
@@ -29,10 +29,10 @@ void setup_scr_screen(lv_ui *ui)
     lv_obj_set_style_bg_grad_dir(ui->screen, LV_GRAD_DIR_NONE, LV_PART_MAIN|LV_STATE_DEFAULT);
 
     //Write codes screen_canvas
-    LV_DRAW_BUF_DEFINE(draw_buf, 746, 244, LV_COLOR_FORMAT_NATIVE);
+    LV_DRAW_BUF_DEFINE(draw_buf, 456, 120, LV_COLOR_FORMAT_NATIVE);
     ui->screen_canvas = lv_canvas_create(ui->screen);
-    lv_obj_set_pos(ui->screen_canvas, 34, 24);
-    lv_obj_set_size(ui->screen_canvas, 746, 244);
+    lv_obj_set_pos(ui->screen_canvas, 12, 6);
+    lv_obj_set_size(ui->screen_canvas, 456, 120);
     lv_obj_set_scrollbar_mode(ui->screen_canvas, LV_SCROLLBAR_MODE_OFF);
     lv_canvas_set_draw_buf(ui->screen_canvas, &draw_buf);
     lv_canvas_fill_bg(ui->screen_canvas, lv_color_hex(0x000000), 255);
@@ -43,8 +43,8 @@ void setup_scr_screen(lv_ui *ui)
 
     //Write codes screen_r_slider
     ui->screen_r_slider = lv_slider_create(ui->screen);
-    lv_obj_set_pos(ui->screen_r_slider, 511, 322);
-    lv_obj_set_size(ui->screen_r_slider, 222, 13);
+    lv_obj_set_pos(ui->screen_r_slider, 88, 136);
+    lv_obj_set_size(ui->screen_r_slider, 286, 12);
     lv_slider_set_range(ui->screen_r_slider, 0, 255);
     lv_slider_set_mode(ui->screen_r_slider, LV_SLIDER_MODE_NORMAL);
     lv_slider_set_value(ui->screen_r_slider, 0, LV_ANIM_OFF);
@@ -71,8 +71,8 @@ void setup_scr_screen(lv_ui *ui)
 
     //Write codes screen_g_slider
     ui->screen_g_slider = lv_slider_create(ui->screen);
-    lv_obj_set_pos(ui->screen_g_slider, 511, 376);
-    lv_obj_set_size(ui->screen_g_slider, 222, 13);
+    lv_obj_set_pos(ui->screen_g_slider, 88, 174);
+    lv_obj_set_size(ui->screen_g_slider, 286, 12);
     lv_slider_set_range(ui->screen_g_slider, 0, 255);
     lv_slider_set_mode(ui->screen_g_slider, LV_SLIDER_MODE_NORMAL);
     lv_slider_set_value(ui->screen_g_slider, 0, LV_ANIM_OFF);
@@ -99,8 +99,8 @@ void setup_scr_screen(lv_ui *ui)
 
     //Write codes screen_b_slider
     ui->screen_b_slider = lv_slider_create(ui->screen);
-    lv_obj_set_pos(ui->screen_b_slider, 511, 427);
-    lv_obj_set_size(ui->screen_b_slider, 222, 13);
+    lv_obj_set_pos(ui->screen_b_slider, 88, 212);
+    lv_obj_set_size(ui->screen_b_slider, 286, 12);
     lv_slider_set_range(ui->screen_b_slider, 0, 255);
     lv_slider_set_mode(ui->screen_b_slider, LV_SLIDER_MODE_NORMAL);
     lv_slider_set_value(ui->screen_b_slider, 0, LV_ANIM_OFF);
@@ -127,8 +127,8 @@ void setup_scr_screen(lv_ui *ui)
 
     //Write codes screen_set
     ui->screen_set = lv_button_create(ui->screen);
-    lv_obj_set_pos(ui->screen_set, 182, 350);
-    lv_obj_set_size(ui->screen_set, 100, 50);
+    lv_obj_set_pos(ui->screen_set, 180, 236);
+    lv_obj_set_size(ui->screen_set, 120, 30);
     ui->screen_set_label = lv_label_create(ui->screen_set);
     lv_label_set_text(ui->screen_set_label, "Set Color");
     lv_label_set_long_mode(ui->screen_set_label, LV_LABEL_LONG_WRAP);
@@ -150,8 +150,8 @@ void setup_scr_screen(lv_ui *ui)
 
     //Write codes screen_r_sub
     ui->screen_r_sub = lv_button_create(ui->screen);
-    lv_obj_set_pos(ui->screen_r_sub, 461, 315);
-    lv_obj_set_size(ui->screen_r_sub, 36, 27);
+    lv_obj_set_pos(ui->screen_r_sub, 56, 132);
+    lv_obj_set_size(ui->screen_r_sub, 26, 20);
     ui->screen_r_sub_label = lv_label_create(ui->screen_r_sub);
     lv_label_set_text(ui->screen_r_sub_label, "" LV_SYMBOL_MINUS " ");
     lv_label_set_long_mode(ui->screen_r_sub_label, LV_LABEL_LONG_WRAP);
@@ -173,8 +173,8 @@ void setup_scr_screen(lv_ui *ui)
 
     //Write codes screen_g_sub
     ui->screen_g_sub = lv_button_create(ui->screen);
-    lv_obj_set_pos(ui->screen_g_sub, 461, 367);
-    lv_obj_set_size(ui->screen_g_sub, 37, 27);
+    lv_obj_set_pos(ui->screen_g_sub, 56, 170);
+    lv_obj_set_size(ui->screen_g_sub, 26, 20);
     ui->screen_g_sub_label = lv_label_create(ui->screen_g_sub);
     lv_label_set_text(ui->screen_g_sub_label, "" LV_SYMBOL_MINUS " ");
     lv_label_set_long_mode(ui->screen_g_sub_label, LV_LABEL_LONG_WRAP);
@@ -196,8 +196,8 @@ void setup_scr_screen(lv_ui *ui)
 
     //Write codes screen_b_sub
     ui->screen_b_sub = lv_button_create(ui->screen);
-    lv_obj_set_pos(ui->screen_b_sub, 461, 418);
-    lv_obj_set_size(ui->screen_b_sub, 36, 27);
+    lv_obj_set_pos(ui->screen_b_sub, 56, 208);
+    lv_obj_set_size(ui->screen_b_sub, 26, 20);
     ui->screen_b_sub_label = lv_label_create(ui->screen_b_sub);
     lv_label_set_text(ui->screen_b_sub_label, "" LV_SYMBOL_MINUS " ");
     lv_label_set_long_mode(ui->screen_b_sub_label, LV_LABEL_LONG_WRAP);
@@ -219,8 +219,8 @@ void setup_scr_screen(lv_ui *ui)
 
     //Write codes screen_r_add
     ui->screen_r_add = lv_button_create(ui->screen);
-    lv_obj_set_pos(ui->screen_r_add, 747, 315);
-    lv_obj_set_size(ui->screen_r_add, 36, 27);
+    lv_obj_set_pos(ui->screen_r_add, 380, 132);
+    lv_obj_set_size(ui->screen_r_add, 26, 20);
     ui->screen_r_add_label = lv_label_create(ui->screen_r_add);
     lv_label_set_text(ui->screen_r_add_label, "" LV_SYMBOL_PLUS " ");
     lv_label_set_long_mode(ui->screen_r_add_label, LV_LABEL_LONG_WRAP);
@@ -242,8 +242,8 @@ void setup_scr_screen(lv_ui *ui)
 
     //Write codes screen_g_add
     ui->screen_g_add = lv_button_create(ui->screen);
-    lv_obj_set_pos(ui->screen_g_add, 747, 367);
-    lv_obj_set_size(ui->screen_g_add, 36, 27);
+    lv_obj_set_pos(ui->screen_g_add, 380, 170);
+    lv_obj_set_size(ui->screen_g_add, 26, 20);
     ui->screen_g_add_label = lv_label_create(ui->screen_g_add);
     lv_label_set_text(ui->screen_g_add_label, "" LV_SYMBOL_PLUS " ");
     lv_label_set_long_mode(ui->screen_g_add_label, LV_LABEL_LONG_WRAP);
@@ -265,8 +265,8 @@ void setup_scr_screen(lv_ui *ui)
 
     //Write codes screen_b_add
     ui->screen_b_add = lv_button_create(ui->screen);
-    lv_obj_set_pos(ui->screen_b_add, 747, 418);
-    lv_obj_set_size(ui->screen_b_add, 36, 27);
+    lv_obj_set_pos(ui->screen_b_add, 380, 208);
+    lv_obj_set_size(ui->screen_b_add, 26, 20);
     ui->screen_b_add_label = lv_label_create(ui->screen_b_add);
     lv_label_set_text(ui->screen_b_add_label, "" LV_SYMBOL_PLUS " ");
     lv_label_set_long_mode(ui->screen_b_add_label, LV_LABEL_LONG_WRAP);
@@ -288,8 +288,8 @@ void setup_scr_screen(lv_ui *ui)
 
     //Write codes screen_r_value
     ui->screen_r_value = lv_label_create(ui->screen);
-    lv_obj_set_pos(ui->screen_r_value, 606, 300);
-    lv_obj_set_size(ui->screen_r_value, 35, 18);
+    lv_obj_set_pos(ui->screen_r_value, 412, 134);
+    lv_obj_set_size(ui->screen_r_value, 40, 18);
     lv_label_set_text(ui->screen_r_value, "0");
     lv_label_set_long_mode(ui->screen_r_value, LV_LABEL_LONG_WRAP);
 
@@ -311,8 +311,8 @@ void setup_scr_screen(lv_ui *ui)
 
     //Write codes screen_g_value
     ui->screen_g_value = lv_label_create(ui->screen);
-    lv_obj_set_pos(ui->screen_g_value, 606, 354);
-    lv_obj_set_size(ui->screen_g_value, 35, 18);
+    lv_obj_set_pos(ui->screen_g_value, 412, 172);
+    lv_obj_set_size(ui->screen_g_value, 40, 18);
     lv_label_set_text(ui->screen_g_value, "0");
     lv_label_set_long_mode(ui->screen_g_value, LV_LABEL_LONG_WRAP);
 
@@ -334,8 +334,8 @@ void setup_scr_screen(lv_ui *ui)
 
     //Write codes screen_b_value
     ui->screen_b_value = lv_label_create(ui->screen);
-    lv_obj_set_pos(ui->screen_b_value, 606, 405);
-    lv_obj_set_size(ui->screen_b_value, 35, 18);
+    lv_obj_set_pos(ui->screen_b_value, 412, 210);
+    lv_obj_set_size(ui->screen_b_value, 40, 18);
     lv_label_set_text(ui->screen_b_value, "0");
     lv_label_set_long_mode(ui->screen_b_value, LV_LABEL_LONG_WRAP);
 
@@ -357,8 +357,8 @@ void setup_scr_screen(lv_ui *ui)
 
     //Write codes screen_label_4
     ui->screen_label_4 = lv_label_create(ui->screen);
-    lv_obj_set_pos(ui->screen_label_4, 398, 322);
-    lv_obj_set_size(ui->screen_label_4, 51, 17);
+    lv_obj_set_pos(ui->screen_label_4, 8, 134);
+    lv_obj_set_size(ui->screen_label_4, 44, 17);
     lv_label_set_text(ui->screen_label_4, "Red");
     lv_label_set_long_mode(ui->screen_label_4, LV_LABEL_LONG_WRAP);
 
@@ -380,8 +380,8 @@ void setup_scr_screen(lv_ui *ui)
 
     //Write codes screen_label_5
     ui->screen_label_5 = lv_label_create(ui->screen);
-    lv_obj_set_pos(ui->screen_label_5, 398, 372);
-    lv_obj_set_size(ui->screen_label_5, 57, 17);
+    lv_obj_set_pos(ui->screen_label_5, 8, 172);
+    lv_obj_set_size(ui->screen_label_5, 52, 17);
     lv_label_set_text(ui->screen_label_5, "Green");
     lv_label_set_long_mode(ui->screen_label_5, LV_LABEL_LONG_WRAP);
 
@@ -403,8 +403,8 @@ void setup_scr_screen(lv_ui *ui)
 
     //Write codes screen_label_6
     ui->screen_label_6 = lv_label_create(ui->screen);
-    lv_obj_set_pos(ui->screen_label_6, 398, 423);
-    lv_obj_set_size(ui->screen_label_6, 45, 17);
+    lv_obj_set_pos(ui->screen_label_6, 8, 210);
+    lv_obj_set_size(ui->screen_label_6, 44, 17);
     lv_label_set_text(ui->screen_label_6, "Blue");
     lv_label_set_long_mode(ui->screen_label_6, LV_LABEL_LONG_WRAP);
 
