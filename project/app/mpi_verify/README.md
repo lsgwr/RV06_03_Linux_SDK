@@ -1,4 +1,4 @@
-# mpi_verify —— RKMPI 链路验证示例（RV1106）
+# mpi视频推流验证 —— RKMPI 链路验证示例（RV1106）
 
 对应用例：验证 Luckfox wiki《RKMPI》文档描述的"纯用户态视频链路"是否真的能在 RV1106 上跑通：
 
